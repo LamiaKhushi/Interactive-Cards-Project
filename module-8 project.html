@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 8 Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Roboto',sans-serif;scroll-behavior:smooth;}
+nav{position:fixed;width:100%;background:rgba(0,0,0,0.7);padding:10px 20px;z-index:100;}
+nav ul{display:flex;list-style:none;justify-content:flex-end;}
+nav ul li{margin-left:20px;}
+nav ul li a{color:#fff;text-decoration:none;font-weight:bold;display:flex;align-items:center;}
+nav ul li a i{margin-right:5px;}
+.hero{height:100vh;background-image:url('https://source.unsplash.com/1600x900/?nature,water');background-attachment:fixed;background-position:center;background-size:cover;display:flex;justify-content:center;align-items:center;color:white;text-align:center;font-size:3rem;animation:textFade 2s ease-in-out infinite alternate;}
+@keyframes textFade{0%{opacity:0.7;transform:translateY(-10px);}100%{opacity:1;transform:translateY(0);}}
+.cards{display:flex;justify-content:space-around;flex-wrap:wrap;padding:50px 20px;background:#f5f5f5;}
+.card{background:white;width:250px;margin:20px;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.2);transition:transform 0.5s,box-shadow 0.5s,opacity 1s;opacity:0;transform:translateY(50px);}
+.card.visible{opacity:1;transform:translateY(0);}
+footer{padding:30px;text-align:center;background:#333;color:#fff;}
+section{padding:100px 20px;}
+</style>
+</head>
+<body>
+<nav>
+<ul>
+<li><a href="#hero"><i class="fas fa-home"></i>Home</a></li>
+<li><a href="#cards"><i class="fas fa-th-large"></i>Services</a></li>
+<li><a href="#footer"><i class="fas fa-envelope"></i>Contact</a></li>
+</ul>
+</nav>
+<section class="hero" id="hero">
+Welcome to My Project
+</section>
+<section class="cards" id="cards">
+<div class="card"><h3>Card 1</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+<div class="card"><h3>Card 2</h3><p>Phasellus interdum lorem ut risus varius, sit amet commodo erat ultrices.</p></div>
+<div class="card"><h3>Card 3</h3><p>Sed vulputate urna a augue congue, in tempor leo imperdiet.</p></div>
+</section>
+<footer id="footer">&copy; 2025 My Project. All rights reserved.</footer>
+<script>
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+cards.forEach(card=>{
+const rect=card.getBoundingClientRect();
+if(rect.top<window.innerHeight-100){
+card.classList.add('visible');
+}
+});
+});
+</script>
+</body>
+</html>
